@@ -46,22 +46,36 @@ multi-channel notifications, JSON-Lines audit trail.
 - **Cron / systemd-timer friendly** — built for sysadmins who already
   know what they want.
 
-## Direct downloads
+## Install
 
-Every release is mirrored to a CDN at
-[tools.hostatlas.app](https://tools.hostatlas.app/tools.json).
-
-- Per-tool manifest: `https://tools.hostatlas.app/<tool>/latest.json`
-- Aggregated index: `https://tools.hostatlas.app/tools.json`
-- Versioned binaries: `https://tools.hostatlas.app/<tool>/<version>/<file>`
-
-Example — install latest `sentinel` for Linux amd64:
+**One command, any tool:**
 
 ```bash
-VERSION=$(curl -fsSL https://tools.hostatlas.app/sentinel/latest.json | jq -r .version)
-curl -fsSL "https://tools.hostatlas.app/sentinel/${VERSION}/sentinel_${VERSION}_linux_amd64.tar.gz" | tar xz
-sudo mv sentinel /usr/local/bin/
+curl -fsSL https://tools.hostatlas.app/install.sh | sh -s <tool>
 ```
+
+Replace `<tool>` with `sentinel`, `atlasmap`, `dockertop`, or
+`portwatch`. The installer detects your OS + architecture, downloads
+the right binary, verifies the SHA-256 checksum, and installs to
+`/usr/local/bin`.
+
+**Options:**
+
+- `--user` — install to `$HOME/.local/bin` (no sudo required)
+- `--version=X.Y.Z` — pin a specific release
+- `--dir=<path>` — custom install directory
+
+**Homebrew (macOS, Linuxbrew):**
+
+```bash
+brew install hostatlas-labs/tap/<tool>
+```
+
+**Direct downloads:**
+
+- Aggregated index: [tools.hostatlas.app/tools.json](https://tools.hostatlas.app/tools.json)
+- Per-tool manifest: `https://tools.hostatlas.app/<tool>/latest.json`
+- Versioned binaries: `https://tools.hostatlas.app/<tool>/<version>/<file>`
 
 ## What's the catch?
 
